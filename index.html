@@ -1,151 +1,242 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<title>Vishwas Desai</title>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<title>Vishwas Desai | Data and AI Engineer</title>
+<meta name="description" content="Data and AI engineer building LLM applications and the data pipelines behind them. Python, SQL, Spark, Airflow, AWS. Bengaluru, India.">
+<link rel="canonical" href="https://desaivishwas.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishwas Desai | Data and AI Engineer">
+<meta property="og:description" content="I build LLM applications and the data pipelines that feed them.">
+<meta property="og:url" content="https://desaivishwas.github.io/">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4fc8'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23faf8f3'%3EVD%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Vishwas Desai","jobTitle":"Data and AI Engineer","url":"https://desaivishwas.github.io/","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":"Indiana University Bloomington","sameAs":["https://github.com/desaivishwas","https://www.linkedin.com/in/desaivishwas/"]}
+</script>
 <style>
-
-body{
-    font-family: Georgia, serif;
-    max-width: 900px;
-    margin: auto;
-    padding: 40px;
-    line-height: 1.6;
-    color: #222;
+:root{
+  --bg:#faf8f3; --surface:#fffdf9; --ink:#1c2026; --muted:#5a6270; --line:#e7e2d7;
+  --accent:#2b4fc8; --accent-ink:#faf8f3; --chip:#f0ece2;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--ink);color:#fff;padding:.5rem .8rem;border-radius:6px;z-index:20}
+.skip:focus{left:.5rem}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
 
-h1{
-    font-size: 34px;
-    margin-bottom: 5px;
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:3.4rem}
+.brand{white-space:nowrap;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav a{color:var(--muted);text-decoration:none;margin-left:1.2rem;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+
+.hero{padding-top:5.5rem;padding-bottom:3.5rem}
+.kicker{font:500 .85rem/1 var(--mono);color:var(--muted);letter-spacing:.04em;margin:0 0 1.2rem}
+h1{font-size:clamp(2.5rem,7vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 1.1rem}
+.lead{font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.4;max-width:34em;margin:0 0 1rem;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:40em;margin:0 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.6rem 1.05rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.1);color:var(--accent-ink)}
+
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2rem}
+h2{font:600 .85rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:.2rem 0 0}
+h3{font-size:1.1rem;line-height:1.35;margin:0 0 .35rem;letter-spacing:-.01em}
+p{margin:0 0 .8rem}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.25rem}
+.card p{color:var(--muted);font-size:.97rem;margin-bottom:.9rem}
+.tags{margin-top:auto!important;display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{font:500 .76rem/1 var(--mono);background:var(--chip);color:var(--ink);padding:.32rem .55rem;border-radius:6px}
+.earlier{margin-top:1.4rem}
+.earlier p{color:var(--muted);font-size:.97rem}
+
+.role{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;margin-bottom:1.5rem}
+.role:last-child{margin-bottom:0}
+.role .when{font:500 .85rem/1.7 var(--mono);color:var(--muted);white-space:nowrap}
+.role .what{grid-column:1/-1;color:var(--muted);font-size:.97rem;margin:0}
+.role .org{color:var(--muted);font-weight:500}
+
+.skills{display:grid;grid-template-columns:9rem 1fr;gap:.55rem 1.2rem;margin:0}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--muted)}
+
+.pub{margin-bottom:1rem}
+.pub .meta{color:var(--muted);font-size:.95rem;margin:0}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;font-size:1.05rem}
+
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .hero{padding-top:3.5rem;padding-bottom:2.5rem}
+  .role{grid-template-columns:1fr}
+  .role .when{order:2;white-space:normal}
+  .role .what{order:3}
+  nav a:nth-child(2),nav a:nth-child(3){display:none}
+  .sec{grid-template-columns:1fr;gap:.6rem}
+  .cards{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr;gap:.1rem}
+  .skills dd{margin-bottom:.7rem}
+  nav a{margin-left:.9rem}
 }
-
-h2{
-    margin-top: 40px;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 5px;
-}
-
-a{
-    color:#0366d6;
-    text-decoration:none;
-}
-
-a:hover{
-    text-decoration:underline;
-}
-
-.nav{
-    margin-bottom:30px;
-}
-
-.nav a{
-    margin-right:15px;
-}
-
-.project{
-    margin-bottom:15px;
-}
-
-.footer{
-    margin-top:50px;
-    font-size:14px;
-    color:#666;
-}
-
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.top,.actions{display:none}body{background:#fff}section{break-inside:avoid}}
 </style>
-
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<h1>Vishwas Desai</h1>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Vishwas Desai</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<div>
-Computer Science Engineer | Data Systems | Urban Air Quality Monitoring
-</div>
+<main id="main">
+  <div class="wrap hero" id="top">
+    <p class="kicker">Bengaluru, India</p>
+    <h1>Vishwas Desai</h1>
+    <p class="lead">Data and AI engineer. I build LLM applications and the data pipelines that feed them.</p>
+    <p class="sub">2+ years at CEEW, building the data platform behind an air-quality decision-support system (300,000+ observations a day) and VayuChat, an LLM assistant that uses function calling. MS in Computer Science, Indiana University.</p>
+    <div class="actions">
+      <a class="btn primary" href="Vishwas_Desai_AI_Engineer.pdf">Résumé (PDF)</a>
+      <a class="btn" href="https://github.com/desaivishwas">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/desaivishwas/">LinkedIn</a>
+      <a class="btn" href="mailto:vishwasdesai023@gmail.com">Email</a>
+    </div>
+  </div>
 
-<div class="nav">
-<a href="#bio">Bio</a>
-<a href="#projects">Projects</a>
-<a href="#work">Work</a>
-<a href="#contact">Contact</a>
-</div>
+  <div class="wrap">
+    <section id="work" class="sec" aria-labelledby="h-work">
+      <h2 id="h-work">Selected work</h2>
+      <div>
+        <div class="cards">
+          <article class="card">
+            <h3>VayuChat: LLM assistant</h3>
+            <p>Lets researchers and regulators ask natural-language questions about air quality, sensor health and regulatory compliance. It uses prompt engineering and function calling over the platform's sensor and compliance data.</p>
+            <ul class="tags"><li>LLMs</li><li>Function calling</li><li>Prompt engineering</li></ul>
+          </article>
+          <article class="card">
+            <h3>Air-quality data platform</h3>
+            <p>Architected and deployed the data platform for the Air Quality Decision Support System. Python and SQL pipelines ingest 300,000+ observations a day from sensors, monitors, meteorological and satellite sources, with automated validation, anomaly detection and schema standardisation across providers.</p>
+            <ul class="tags"><li>Python</li><li>SQL</li><li>Data quality</li><li>Dashboards</li></ul>
+          </article>
+          <article class="card">
+            <h3>Pollutant forecast model</h3>
+            <p>A CART-based machine-learning model that improved pollutant forecast accuracy by 20% through bias correction.</p>
+            <ul class="tags"><li>Machine learning</li><li>CART</li><li>Forecasting</li></ul>
+          </article>
+          <article class="card">
+            <h3>GenAI compliance reporting</h3>
+            <p>Automated compliance reports and environmental summaries with generative AI, reducing the manual reporting effort for municipal authorities.</p>
+            <ul class="tags"><li>Generative AI</li><li>Automation</li></ul>
+          </article>
+        </div>
+        <div class="earlier">
+          <h3>Earlier projects</h3>
+          <p><b>PathFinder</b> (Node.js, Express, AngularJS, Firebase): travel booking platform with an NLP chatbot, multi-factor authentication and a CI/CD pipeline that cut deployment time by 60%.<br>
+          <b>ParcelPost</b> (Java, Spring Boot, React, AWS EC2): Reddit-style social platform built as microservices, with role-based moderation and optimised REST APIs.</p>
+        </div>
+      </div>
+    </section>
 
+    <section id="experience" class="sec" aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
+      <div>
+        <div class="role">
+          <h3>Research Analyst (Data Engineering) <span class="org">· CEEW</span></h3>
+          <span class="when">Jan 2025 – Present</span>
+          <p class="what">Joined as a Research Intern (Jan – Jun 2025), then Research Consultant (Jul 2025 – Apr 2026), and Research Analyst since Apr 2026. Data platform, LLM assistant and forecasting for an air-quality decision-support system.</p>
+        </div>
+        <div class="role">
+          <h3>Research Volunteer (Remote) <span class="org">· Robotics &amp; Motion Lab, University of Illinois Chicago</span></h3>
+          <span class="when">Feb 2023 – Apr 2024</span>
+          <p class="what">Built data pipelines with Python, SQL, Apache Spark and AWS, improving data throughput by 50%.</p>
+        </div>
+        <div class="role">
+          <h3>Software Engineer Intern <span class="org">· Titan Company Limited</span></h3>
+          <span class="when">Jan 2020 – Jul 2020</span>
+          <p class="what">Developed REST APIs in Java and Spring Boot for product-page systems.</p>
+        </div>
+      </div>
+    </section>
 
-<h2 id="bio">Bio</h2>
+    <section id="skills" class="sec" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <dl class="skills">
+        <dt>AI and LLMs</dt><dd>Generative AI, LLM function calling and tool use, agentic AI, prompt engineering, ML forecasting, TensorFlow, NLTK</dd>
+        <dt>Languages</dt><dd>Python, SQL, Java, R</dd>
+        <dt>Data engineering</dt><dd>ETL/ELT, Apache Spark, Apache Airflow, Snowflake, Google BigQuery, DuckDB, Pandas, data validation</dd>
+        <dt>Apps and APIs</dt><dd>Streamlit, Django, Spring Boot, REST APIs</dd>
+        <dt>Cloud and DevOps</dt><dd>AWS, Google Cloud Platform, Docker, Kubernetes, Git, CI/CD, Linux</dd>
+      </dl>
+    </section>
 
-<p>
-I am an Computer Science Engineer working on environmental data systems and large-scale sensor networks. My current work focuses on building data ingestion and analytics infrastructure for urban air quality monitoring systems.
-</p>
+    <section id="publications" class="sec" aria-labelledby="h-pub">
+      <h2 id="h-pub">Publications</h2>
+      <div>
+        <div class="pub">
+          <h3><a href="https://ieeexplore.ieee.org/document/9688355">Traffic Prediction System</a></h3>
+          <p class="meta">Peer-reviewed paper, IEEE Xplore.</p>
+        </div>
+        <div class="pub">
+          <h3>Data Standardisation for Air-Quality Data Exchange in India</h3>
+          <p class="meta">CEEW issue brief, lead author. Forthcoming 2027.</p>
+        </div>
+      </div>
+    </section>
 
-<p>
-I work on the development of the AQDSS (Air Quality Decision Support System) platform, where I design and maintain data pipelines that ingest air quality data from multiple vendors and low-cost sensor devices deployed across the city. My work involves API standardisation, automated device data ingestion, validation pipelines, and building tools for monitoring network health.
-</p>
+    <section id="education" class="sec" aria-labelledby="h-edu">
+      <h2 id="h-edu">Education</h2>
+      <div>
+        <div class="role">
+          <h3>MS in Computer Science <span class="org">· Indiana University Bloomington</span></h3>
+          <span class="when">Jan 2021 – Dec 2022</span>
+          <p class="what">GPA 3.7 / 4.</p>
+        </div>
+        <div class="role">
+          <h3>BE in Information Science &amp; Engineering <span class="org">· BMSIT, Visvesvaraya Technological University</span></h3>
+          <span class="when">Aug 2016 – Aug 2020</span>
+        </div>
+      </div>
+    </section>
 
-<p>
-I have also developed internal dashboards and vendor-facing platforms to help device manufacturers monitor device status, resolve integration issues, and maintain data reliability across the sensor network.
-</p>
+    <section id="contact" class="sec" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contact</h2>
+      <div>
+        <p>Happy to talk about data and AI engineering. The quickest way to reach me is email.</p>
+        <div class="contact-links">
+          <a href="mailto:vishwasdesai023@gmail.com">vishwasdesai023@gmail.com</a>
+          <a href="https://www.linkedin.com/in/desaivishwas/">LinkedIn</a>
+          <a href="https://github.com/desaivishwas">GitHub</a>
+          <a href="Vishwas_Desai_AI_Engineer.pdf">Résumé (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
 
-<p>
-My technical interests include large-scale data systems, environmental sensing networks, data engineering, and applied data science for urban infrastructure.
-</p>
-
-
-
-<h2 id="projects">Projects</h2>
-
-<div class="project">
-<b>Air Quality DSS Data Pipeline</b><br>
-Designed a multi-vendor ingestion pipeline for low-cost air quality sensors, including API integration, parameter standardisation, validation checks, and automated processing workflows.
-</div>
-
-<div class="project">
-<b>Vendor Monitoring Dashboard</b><br>
-Built a vendor-facing monitoring dashboard for device manufacturers to track device uptime, troubleshoot ingestion issues, and manage maintenance tickets.
-</div>
-
-<div class="project">
-<b>Device Network Status Analytics</b><br>
-Developed scripts and reporting tools to monitor data reliability across hundreds of sensor nodes and identify inactive or irregular devices.
-</div>
-
-
-
-<h2 id="work">Current Work</h2>
-
-<p>
-My current work focuses on scaling the air quality monitoring network and improving reliability of data ingestion across multiple sensor vendors. This includes:
-</p>
-
-<ul>
-
-<li>Standardising vendor APIs and parameter naming conventions</li>
-<li>Building ingestion pipelines for time-series environmental data</li>
-<li>Developing validation and anomaly detection checks for sensor data</li>
-<li>Managing device network health monitoring across hundreds of deployed sensors</li>
-
-</ul>
-
-
-
-<h2 id="contact">Contact</h2>
-
-<p>
-Email: <a href="mailto:vishwasdesai023@gmail.com">vishwasdesai023@gmail.com</a><br>
-GitHub: <a href="https://github.com/desaivishwas">github.com/desaivishwas</a><br>
-LinkedIn: <a href="https://www.linkedin.com/in/vish-desai/">linkedin.com/in/vish-desai</a><br>
-</p>
-
-
-<div class="footer">
-Last updated: 2026
-</div>
-
-
+<footer>
+  <div class="wrap">Last updated December 2026.</div>
+</footer>
 </body>
 </html>
-
-
